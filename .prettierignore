@@ -9,4 +9,5 @@ bun.lockb
 /static/
 
 # Generated
+CHANGELOG.md
 /src/lib/api/schema.d.ts
