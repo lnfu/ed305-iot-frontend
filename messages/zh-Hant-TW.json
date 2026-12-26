@@ -3,5 +3,7 @@
 	"app_title": "ED305 控制面板",
 	"light_control": "燈光控制",
 	"turn_on": "開燈",
-	"turn_off": "關燈"
+	"turn_off": "關燈",
+	"sent": "已送出「{label}」",
+	"not_delivered": "「{label}」沒有送達"
 }
