@@ -9,7 +9,7 @@ function setup() {
 		sent.push(action);
 		return Promise.resolve({ ok: true } as const);
 	};
-	const remote = new LightRemote({ listDevices: () => Promise.resolve([]), sendAction }, 'main');
+	const remote = new LightRemote({ sendAction }, 'main');
 	return { sent, press: new ScenePress(remote) };
 }
 

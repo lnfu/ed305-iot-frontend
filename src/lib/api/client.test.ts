@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createDeviceApi, type Action, type Device } from './client.js';
+import { createDeviceApi, type Action } from './client.js';
 
 type FakeServer = (request: Request) => Response | Promise<Response>;
 
@@ -12,27 +12,6 @@ function apiWith(server: FakeServer, timeoutMs?: number) {
 		timeoutMs
 	});
 }
-
-describe('listDevices', () => {
-	it('returns the devices', async () => {
-		const devices: Device[] = [
-			{
-				id: 'main',
-				type: 'light',
-				online: true,
-				last_action: { action: TURN_ON, source: 'remote', at: '2026-01-01T00:00:00Z' }
-			}
-		];
-
-		await expect(apiWith(() => Response.json(devices)).listDevices()).resolves.toEqual(devices);
-	});
-
-	it('throws when the server fails', async () => {
-		const api = apiWith(() => new Response('Bad Gateway', { status: 502 }));
-
-		await expect(api.listDevices()).rejects.toThrow('502');
-	});
-});
 
 describe('sendAction', () => {
 	it('posts the action to the device', async () => {

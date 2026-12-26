@@ -6,7 +6,7 @@ const TURN_ON: Action = { group: 'all', action: 'turn_on' };
 const TURN_OFF: Action = { group: 'all', action: 'turn_off' };
 
 function remoteWith(sendAction: DeviceApi['sendAction']) {
-	return new LightRemote({ listDevices: () => Promise.resolve([]), sendAction }, 'main');
+	return new LightRemote({ sendAction }, 'main');
 }
 
 beforeEach(() => void vi.useFakeTimers());

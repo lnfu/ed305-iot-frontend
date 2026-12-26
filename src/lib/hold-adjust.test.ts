@@ -9,8 +9,7 @@ function setup(answer: () => Promise<SendResult> = () => Promise.resolve({ ok: t
 		sent.push('direction' in action ? action.direction : action.action);
 		return answer();
 	};
-	const api = { listDevices: () => Promise.resolve([]), sendAction };
-	const remote = new LightRemote(api, 'main');
+	const remote = new LightRemote({ sendAction }, 'main');
 	return { sent, remote, adjust: new HoldAdjust(remote) };
 }
 
