@@ -16,5 +16,8 @@
 	"getting_dimmer": "Getting dimmer",
 	"getting_brighter": "Getting brighter",
 	"getting_warmer": "Getting warmer",
-	"getting_cooler": "Getting cooler"
+	"getting_cooler": "Getting cooler",
+	"no_reply": "The device did not reply",
+	"try_again": "Try again",
+	"close": "Close"
 }
