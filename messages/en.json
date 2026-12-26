@@ -3,5 +3,7 @@
 	"app_title": "ED305 Control",
 	"light_control": "Light control",
 	"turn_on": "On",
-	"turn_off": "Off"
+	"turn_off": "Off",
+	"sent": "Sent: {label}",
+	"not_delivered": "Not delivered: {label}"
 }
