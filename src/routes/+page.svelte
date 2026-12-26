@@ -1,15 +1,14 @@
 <script lang="ts">
 	import { onDestroy, type Snippet } from 'svelte';
-	import { createDeviceApi } from '#lib/api/client.js';
 	import FailureDialog from '#lib/components/FailureDialog.svelte';
 	import HoldKey from '#lib/components/HoldKey.svelte';
 	import Lamp from '#lib/components/Lamp.svelte';
 	import PressKey from '#lib/components/PressKey.svelte';
 	import { HoldAdjust, type Direction } from '#lib/hold-adjust.svelte.js';
-	import { LightRemote } from '#lib/light-remote.svelte.js';
+	import { getLight } from '#lib/light-context.js';
 	import { m } from '#lib/paraglide/messages.js';
 
-	const remote = new LightRemote(createDeviceApi(), 'main');
+	const { remote } = getLight();
 	const adjust = new HoldAdjust(remote);
 
 	const progress: Record<Direction, () => string> = {

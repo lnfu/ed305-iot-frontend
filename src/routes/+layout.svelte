@@ -1,20 +1,40 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import type { Path } from '$app/types';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import { createDeviceApi } from '#lib/api/client.js';
+	import OfflineScreen from '#lib/components/OfflineScreen.svelte';
+	import { DeviceFeed } from '#lib/device-feed.svelte.js';
+	import { setLight } from '#lib/light-context.js';
+	import { LightRemote } from '#lib/light-remote.svelte.js';
 	import { locales, localizeHref } from '#lib/paraglide/runtime.js';
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+
+	const DEVICE_ID = 'main';
+	const remote = new LightRemote(createDeviceApi(), DEVICE_ID);
+	const feed = new DeviceFeed(DEVICE_ID);
+	setLight({ remote, feed });
+
+	onMount(() => {
+		feed.connect();
+		return () => feed.close();
+	});
 </script>
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-{@render children()}
+{#if feed.offline}
+	<OfflineScreen onreconnect={() => feed.connect()} />
+{:else}
+	{@render children()}
+{/if}
 
 <div style="display:none">
 	{#each locales as locale (locale)}
