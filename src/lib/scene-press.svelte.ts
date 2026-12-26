@@ -3,7 +3,7 @@ import type { LightRemote } from './light-remote.svelte.js';
 
 export const SAVE_HOLD_MS = 2000;
 
-export type Scene = Extract<Action, { action: 'save_scene' }>['scene'];
+type Scene = Extract<Action, { action: 'save_scene' }>['scene'];
 
 export class ScenePress {
 	scene = $state<Scene>();

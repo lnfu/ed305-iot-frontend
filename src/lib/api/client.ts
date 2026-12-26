@@ -19,7 +19,6 @@ export type SendFailure =
 export type SendResult = { ok: true } | { ok: false; reason: SendFailure };
 
 export interface DeviceApi {
-	listDevices(): Promise<Device[]>;
 	sendAction(deviceId: string, action: Action): Promise<SendResult>;
 }
 
@@ -36,14 +35,6 @@ export function createDeviceApi({
 	const client = createClient<paths>(clientOptions);
 
 	return {
-		async listDevices() {
-			const { data, response } = await client.GET('/api/devices', {
-				signal: AbortSignal.timeout(timeoutMs)
-			});
-			if (!data) throw new Error(`GET /api/devices returned ${response.status}`);
-			return data;
-		},
-
 		async sendAction(deviceId, action) {
 			try {
 				const { error, response } = await client.POST('/api/devices/{device_id}/actions', {

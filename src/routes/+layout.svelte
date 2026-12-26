@@ -25,8 +25,7 @@
 	const failedTap = $derived.by(() => {
 		if (remote.feedback?.status !== 'failed') return;
 		const { action } = remote.feedback;
-		const isHold = action.action === 'start_adjust' || action.action === 'stop_adjust';
-		return isHold ? undefined : action;
+		return action.action === 'start_adjust' ? undefined : action;
 	});
 
 	onMount(() => {
