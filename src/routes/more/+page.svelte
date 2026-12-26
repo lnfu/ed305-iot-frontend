@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import Icon from '#lib/components/Icon.svelte';
 	import SoftButton from '#lib/components/SoftButton.svelte';
 	import SubPage from '#lib/components/SubPage.svelte';
 	import { groupLabel, GROUPS } from '#lib/group.js';
@@ -79,4 +80,11 @@
 			</div>
 		</section>
 	</div>
+	<a
+		href={resolve(localizeHref('/more/keys') as '/more/keys')}
+		class="mt-auto flex h-13 items-center justify-between border-t border-soft font-medium"
+	>
+		{m.unknown_keys()}
+		<Icon size={18}><path d="m9 5 7 7-7 7" /></Icon>
+	</a>
 </SubPage>
