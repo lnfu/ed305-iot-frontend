@@ -29,7 +29,7 @@ pnpm test
 
 ## Update the API types
 
-Do this after a change in `../docs/contracts/openapi.json`.
+Do this after a change in `openapi.json` of `ed305-iot-server`. Put the two repositories in the same directory, and check out the applicable version of the server.
 
 ```sh
 pnpm run api
