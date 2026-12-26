@@ -37,8 +37,8 @@
 	"key_long": "{key} long press",
 	"more": "More",
 	"back": "Back",
-	"status_sent": "Sent: ",
-	"status_last": "Last action: ",
+	"status_sent": "Sent:\u00a0",
+	"status_last": "Last action:\u00a0",
 	"status_none": "None",
 	"group_heading": "Lights to control",
 	"all_groups": "All",
@@ -49,8 +49,5 @@
 	"save_current_light": "to save",
 	"unknown_keys": "Unknown keys",
 	"short_press": "Short",
-	"long_press": "Long",
-	"save": "Save",
-	"cancel": "Cancel",
-	"overwrite_scene": "Replace {number}"
+	"long_press": "Long"
 }
