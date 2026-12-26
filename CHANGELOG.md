@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.1.0](https://github.com/lnfu/ed305-iot-frontend/compare/v1.0.1...v1.1.0) (2026-12-26)
+
+
+### Features
+
+* add round keys and new colors ([#21](https://github.com/lnfu/ed305-iot-frontend/issues/21)) ([7660baf](https://github.com/lnfu/ed305-iot-frontend/commit/7660baf13706098e14af949a0ca22c9b4330c74d))
+* save a scene with a 2 second hold ([#25](https://github.com/lnfu/ed305-iot-frontend/issues/25)) ([ee45251](https://github.com/lnfu/ed305-iot-frontend/commit/ee4525116c5c5fdf6a6f25fa5f70798dffaa1f73))
+* use round keys and group tabs on the More screen ([#26](https://github.com/lnfu/ed305-iot-frontend/issues/26)) ([e3faff4](https://github.com/lnfu/ed305-iot-frontend/commit/e3faff4687e4460ae0949fdb18bc7cc2750112c8))
+* use round keys on the main screen ([#22](https://github.com/lnfu/ed305-iot-frontend/issues/22)) ([e968816](https://github.com/lnfu/ed305-iot-frontend/commit/e968816f35852ecfddc1bf4bc2345992544fb20f))
+* use the round lamp on the offline screen ([#24](https://github.com/lnfu/ed305-iot-frontend/issues/24)) ([5f86273](https://github.com/lnfu/ed305-iot-frontend/commit/5f86273b4a289e210653c2566fc9e8f2d3508cc6))
+
+
+### Bug Fixes
+
+* close the live connection when the page is left ([#28](https://github.com/lnfu/ed305-iot-frontend/issues/28)) ([7151e6b](https://github.com/lnfu/ed305-iot-frontend/commit/7151e6b29ccf392d1e9889f5591cc64e0c530d85))
+
 ## [1.0.1](https://github.com/lnfu/ed305-iot-frontend/compare/v1.0.0...v1.0.1) (2026-12-26)
 
 
