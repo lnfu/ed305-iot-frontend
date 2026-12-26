@@ -1,16 +1,15 @@
 <script lang="ts">
 	import { onDestroy, type Snippet } from 'svelte';
-	import { resolve } from '$app/paths';
 	import { actionLabel } from '#lib/action-label.js';
 	import HoldKey from '#lib/components/HoldKey.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import Lamp from '#lib/components/Lamp.svelte';
+	import NextLink from '#lib/components/NextLink.svelte';
 	import RoundKey from '#lib/components/RoundKey.svelte';
 	import { groupLabel } from '#lib/group.js';
 	import { HoldAdjust, type Direction } from '#lib/hold-adjust.svelte.js';
 	import { getLight } from '#lib/light-context.js';
 	import { m } from '#lib/paraglide/messages.js';
-	import { localizeHref } from '#lib/paraglide/runtime.js';
 
 	const { remote } = getLight();
 	const adjust = new HoldAdjust(remote);
@@ -105,13 +104,7 @@
 		</div>
 		<p role="status" class="mt-1 text-sm/[1.4] text-sub">{hint}</p>
 	</div>
-	<a
-		href={resolve(localizeHref('/more') as '/more')}
-		class="flex h-13 shrink-0 items-center justify-center gap-1 font-medium"
-	>
-		{m.more()}
-		<Icon size={18} stroke-width="2"><path d="m9 5 7 7-7 7" /></Icon>
-	</a>
+	<NextLink to="/more">{m.more()}</NextLink>
 </main>
 
 <style>

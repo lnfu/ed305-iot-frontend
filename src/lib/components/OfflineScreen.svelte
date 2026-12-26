@@ -26,13 +26,13 @@
 	<p class="mt-1 mb-6 text-center text-sub">{m.offline_check()}</p>
 	<ul class="rounded-3xl bg-sheet px-5 py-2 text-[17px]">
 		<li class="flex min-h-14 items-center gap-3.5">
-			<Icon size={24} stroke-width="1.75" class="shrink-0 text-sub">
+			<Icon size={24} stroke-width="1.75" class="text-sub">
 				<path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4" />
 			</Icon>
 			{m.offline_check_power()}
 		</li>
 		<li class="flex min-h-14 items-center gap-3.5">
-			<Icon size={24} stroke-width="1.75" class="shrink-0 text-sub">
+			<Icon size={24} stroke-width="1.75" class="text-sub">
 				<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0M12 20v.01" />
 			</Icon>
 			{m.offline_check_wifi()}

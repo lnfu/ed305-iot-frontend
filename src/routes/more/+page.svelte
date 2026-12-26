@@ -1,16 +1,14 @@
 <script lang="ts">
 	import { onDestroy, type Snippet } from 'svelte';
-	import { resolve } from '$app/paths';
-	import HoldKey from '#lib/components/HoldKey.svelte';
-	import Icon from '#lib/components/Icon.svelte';
+	import NextLink from '#lib/components/NextLink.svelte';
 	import RoundKey from '#lib/components/RoundKey.svelte';
+	import SceneKey from '#lib/components/SceneKey.svelte';
 	import SubPage from '#lib/components/SubPage.svelte';
 	import { groupLabel, GROUPS } from '#lib/group.js';
 	import { getLight } from '#lib/light-context.js';
 	import type { Command } from '#lib/light-remote.svelte.js';
 	import { m } from '#lib/paraglide/messages.js';
-	import { localizeHref } from '#lib/paraglide/runtime.js';
-	import { SAVE_HOLD_MS, ScenePress } from '#lib/scene-press.svelte.js';
+	import { ScenePress } from '#lib/scene-press.svelte.js';
 
 	const { remote } = getLight();
 	const press = new ScenePress(remote);
@@ -56,38 +54,7 @@
 
 {#snippet sceneKeys()}
 	{#each SCENES as scene (scene)}
-		<div class="relative size-21">
-			{#if press.scene === scene}
-				<svg
-					aria-hidden="true"
-					viewBox="0 0 100 100"
-					fill="none"
-					stroke-width="4"
-					class="pointer-events-none absolute -top-2 -left-2 size-25 max-w-none"
-				>
-					<circle cx="50" cy="50" r="47" class="stroke-line" />
-					<circle
-						cx="50"
-						cy="50"
-						r="47"
-						pathLength="1"
-						transform="rotate(-90 50 50)"
-						class="arc stroke-ink"
-						style:animation-duration="{SAVE_HOLD_MS}ms"
-					/>
-				</svg>
-			{/if}
-			<HoldKey
-				class="size-21 px-1.5 font-medium"
-				aria-label={m.scene({ number: scene })}
-				aria-describedby="save-hint"
-				onhold={() => press.start(scene)}
-				onrelease={() => press.release(scene)}
-				onleave={() => press.cancel(scene)}
-			>
-				{scene}
-			</HoldKey>
-		</div>
+		<SceneKey {scene} {press} describedby="save-hint" />
 	{/each}
 	<p
 		id="save-hint"
@@ -98,7 +65,7 @@
 	</p>
 {/snippet}
 
-<SubPage title={m.more()} backHref={resolve(localizeHref('/') as '/')}>
+<SubPage title={m.more()} backTo="/">
 	<div
 		role="group"
 		aria-label={m.group_heading()}
@@ -121,29 +88,6 @@
 		{@render section(m.scenes(), sceneKeys)}
 	</div>
 	{#snippet footer()}
-		<a
-			href={resolve(localizeHref('/more/keys') as '/more/keys')}
-			class="flex h-13 shrink-0 items-center justify-center gap-1 font-medium"
-		>
-			{m.unknown_keys()}
-			<Icon size={18} stroke-width="2"><path d="m9 5 7 7-7 7" /></Icon>
-		</a>
+		<NextLink to="/more/keys">{m.unknown_keys()}</NextLink>
 	{/snippet}
 </SubPage>
-
-<style>
-	.arc {
-		stroke-dasharray: 1;
-		animation: fill linear both;
-	}
-
-	@keyframes fill {
-		from {
-			stroke-dashoffset: 1;
-		}
-
-		to {
-			stroke-dashoffset: 0;
-		}
-	}
-</style>
