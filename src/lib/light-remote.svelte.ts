@@ -43,7 +43,7 @@ export class LightRemote {
 		const request = ++this.#latestRequest;
 		const { ok } = await this.#api.sendAction(this.#deviceId, action);
 		if (request !== this.#latestRequest) return;
-		if (ok && action.action === 'stop_adjust') return;
+		if (action.action === 'stop_adjust') return;
 		this.#show({ action, status: ok ? 'sent' : 'failed' });
 	}
 
