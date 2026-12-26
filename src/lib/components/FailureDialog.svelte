@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { m } from '#lib/paraglide/messages.js';
+	import Icon from './Icon.svelte';
 	import RoundKey from './RoundKey.svelte';
 
 	interface Props {
@@ -24,18 +25,7 @@
 >
 	<form method="dialog" class="flex flex-col items-center px-5 pt-7 pb-3 text-center">
 		<span class="flex size-14 items-center justify-center rounded-full bg-bad text-bad-ink">
-			<svg
-				aria-hidden="true"
-				width="28"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="2.25"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-			>
-				<path d="M12 4 2.8 20h18.4zM12 10v4.5M12 17.3v.01" />
-			</svg>
+			<Icon size={28}><path d="M12 4 2.8 20h18.4zM12 10v4.5M12 17.3v.01" /></Icon>
 		</span>
 		<h2 id="failure-title" class="mt-4 text-[22px]/[1.35] font-bold">
 			{m.not_delivered({ label })}
