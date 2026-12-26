@@ -1,0 +1,17 @@
+pre-commit:
+  jobs:
+    - name: format
+      glob: '*.{js,ts,svelte,css,html,json,md,yml}'
+      run: pnpm prettier --write {staged_files}
+      stage_fixed: true
+    - name: lint
+      glob: '*.{js,ts,svelte}'
+      run: pnpm eslint {staged_files}
+    - name: types
+      glob: '*.{ts,svelte}'
+      run: pnpm check
+
+commit-msg:
+  scripts:
+    title-only.sh:
+      runner: sh
