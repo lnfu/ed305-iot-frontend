@@ -19,8 +19,18 @@ pnpm install
 pnpm dev
 ```
 
+The development server sends `/api` to `http://localhost:8000`.
+
 ## Test
 
 ```sh
 pnpm test
+```
+
+## Update the API types
+
+Do this after a change in `../docs/contracts/openapi.json`.
+
+```sh
+pnpm run api
 ```

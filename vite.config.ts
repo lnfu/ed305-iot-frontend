@@ -22,6 +22,9 @@ export default defineConfig({
 			emitTsDeclarations: true
 		})
 	],
+	server: {
+		proxy: { '/api': 'http://localhost:8000' }
+	},
 	test: {
 		passWithNoTests: true,
 		expect: { requireAssertions: true },
