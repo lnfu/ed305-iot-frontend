@@ -38,13 +38,17 @@ export class DeviceFeed {
 	close() {
 		this.#stream?.close();
 		clearTimeout(this.#reopenTimer);
-		clearTimeout(this.#lostTimer);
+		this.#stopLostTimer();
 	}
 
 	#markConnected() {
+		this.#stopLostTimer();
+		this.#lost = false;
+	}
+
+	#stopLostTimer() {
 		clearTimeout(this.#lostTimer);
 		this.#lostTimer = undefined;
-		this.#lost = false;
 	}
 
 	#handleError(stream: EventStream) {

@@ -35,6 +35,11 @@
 	});
 </script>
 
+<svelte:window
+	onpagehide={() => feed.close()}
+	onpageshow={({ persisted }: PageTransitionEvent) => persisted && feed.connect()}
+/>
+
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
