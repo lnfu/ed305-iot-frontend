@@ -61,11 +61,17 @@ it('ignores the release of a button that is no longer active', async () => {
 	expect(adjust.direction).toBe('warmer');
 });
 
-it('keeps showing the adjustment after the release', async () => {
-	const { remote, adjust } = setup();
+it.each([
+	{ status: 'sent', result: { ok: true } },
+	{ status: 'failed', result: { ok: false, reason: 'device_timeout' } }
+] as const)(
+	'keeps showing the $status adjustment after the release',
+	async ({ status, result }) => {
+		const { remote, adjust } = setup(() => Promise.resolve(result));
 
-	adjust.start('brighter');
-	await adjust.stop();
+		adjust.start('brighter');
+		await adjust.stop();
 
-	expect(remote.feedback).toMatchObject({ status: 'sent', action: { direction: 'brighter' } });
-});
+		expect(remote.feedback).toMatchObject({ status, action: { direction: 'brighter' } });
+	}
+);
