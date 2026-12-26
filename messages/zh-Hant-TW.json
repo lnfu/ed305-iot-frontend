@@ -5,5 +5,16 @@
 	"turn_on": "開燈",
 	"turn_off": "關燈",
 	"sent": "已送出「{label}」",
-	"not_delivered": "「{label}」沒有送達"
+	"not_delivered": "「{label}」沒有送達",
+	"brightness": "亮度",
+	"color_temperature": "色溫",
+	"dimmer": "暗",
+	"brighter": "亮",
+	"warmer": "暖",
+	"cooler": "冷",
+	"hold_to_adjust": "按住調整",
+	"getting_dimmer": "正在變暗",
+	"getting_brighter": "正在變亮",
+	"getting_warmer": "正在變暖",
+	"getting_cooler": "正在變冷"
 }
