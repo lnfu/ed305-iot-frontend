@@ -4,6 +4,8 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { createDeviceApi } from '#lib/api/client.js';
+	import { actionLabel } from '#lib/action-label.js';
+	import FailureDialog from '#lib/components/FailureDialog.svelte';
 	import OfflineScreen from '#lib/components/OfflineScreen.svelte';
 	import { DeviceFeed } from '#lib/device-feed.svelte.js';
 	import { setLight } from '#lib/light-context.js';
@@ -20,6 +22,13 @@
 	const feed = new DeviceFeed(DEVICE_ID);
 	setLight({ remote, feed });
 
+	const failedTap = $derived.by(() => {
+		if (remote.feedback?.status !== 'failed') return;
+		const { action } = remote.feedback;
+		const isHold = action.action === 'start_adjust' || action.action === 'stop_adjust';
+		return isHold ? undefined : action;
+	});
+
 	onMount(() => {
 		feed.connect();
 		return () => feed.close();
@@ -34,6 +43,13 @@
 	<OfflineScreen onreconnect={() => feed.connect()} />
 {:else}
 	{@render children()}
+	{#if failedTap}
+		<FailureDialog
+			label={actionLabel(failedTap)}
+			onretry={() => remote.retry()}
+			ondismiss={() => remote.dismiss()}
+		/>
+	{/if}
 {/if}
 
 <div style="display:none">

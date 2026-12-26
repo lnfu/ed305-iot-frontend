@@ -10,21 +10,18 @@ export class HoldAdjust {
 	direction = $state<Direction>();
 
 	#remote: LightRemote;
-	#label = '';
 	#timer?: ReturnType<typeof setInterval>;
-	#latestStart?: Promise<boolean>;
+	#latestStart?: Promise<void>;
 
 	constructor(remote: LightRemote) {
 		this.#remote = remote;
 	}
 
-	start(direction: Direction, label: string) {
+	start(direction: Direction) {
 		clearInterval(this.#timer);
 		this.direction = direction;
-		this.#label = label;
 		const renew = () => {
-			const action: Action = { group: 'all', action: 'start_adjust', direction };
-			this.#latestStart = this.#remote.send(action, label);
+			this.#latestStart = this.#remote.send({ action: 'start_adjust', direction });
 		};
 		renew();
 		this.#timer = setInterval(renew, RENEW_INTERVAL_MS);
@@ -36,6 +33,6 @@ export class HoldAdjust {
 		this.direction = undefined;
 		await this.#latestStart;
 		if (this.direction) return;
-		await this.#remote.send({ group: 'all', action: 'stop_adjust' }, this.#label);
+		await this.#remote.send({ action: 'stop_adjust' });
 	}
 }

@@ -24,5 +24,14 @@
 	"offline_check": "現在無法控制燈，請檢查：",
 	"offline_check_power": "裝置的電源有沒有接上",
 	"offline_check_wifi": "Wi-Fi 是不是正常",
-	"reconnect": "重新連線"
+	"reconnect": "重新連線",
+	"night_light": "小夜燈",
+	"brightest": "最亮",
+	"darkest": "最暗",
+	"stop_adjust": "停止調整",
+	"color_preset": "色溫 {number}",
+	"scene": "場景 {number}",
+	"save_scene": "儲存場景 {number}",
+	"key_short": "{key} 短按",
+	"key_long": "{key} 長按"
 }
