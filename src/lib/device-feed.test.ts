@@ -86,3 +86,15 @@ it('does not open the stream again after it is closed', () => {
 
 	expect(streams).toHaveLength(1);
 });
+
+it('goes offline when it cannot connect after a close during an interruption', () => {
+	const { feed, streams } = connectedFeed();
+
+	streams[0].fail(CONNECTING);
+	feed.close();
+	feed.connect();
+	streams[1].fail(CONNECTING);
+	vi.advanceTimersByTime(3000);
+
+	expect(feed.offline).toBe(true);
+});
