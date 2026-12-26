@@ -34,3 +34,7 @@ Do this after a change in `../docs/contracts/openapi.json`.
 ```sh
 pnpm run api
 ```
+
+## Release
+
+Merge the release pull request. The workflow publishes the image `ghcr.io/lnfu/ed305-iot-frontend` with the version as the tag. `ed305-iot-deploy` deploys it.

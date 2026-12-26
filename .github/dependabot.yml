@@ -18,3 +18,12 @@ updates:
     groups:
       all:
         patterns: ['*']
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore
+    groups:
+      all:
+        patterns: ['*']

@@ -1,0 +1,12 @@
+*
+!messages
+!project.inlang/settings.json
+!src
+src/lib/paraglide
+!static
+!Caddyfile
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig.json
+!vite.config.ts

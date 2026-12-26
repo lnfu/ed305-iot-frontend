@@ -23,3 +23,11 @@ jobs:
       - run: pnpm check
       - run: pnpm test
       - run: pnpm build
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build --tag frontend .
+      - run: docker run --detach --publish 8080:80 frontend
+      - run: curl --fail --silent --show-error --retry 5 --retry-all-errors --output /dev/null http://localhost:8080/en/more/keys
