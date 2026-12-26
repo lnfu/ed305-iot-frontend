@@ -1,0 +1,61 @@
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import type { Action, SendResult } from './api/client.js';
+import { HoldAdjust } from './hold-adjust.svelte.js';
+import { LightRemote } from './light-remote.svelte.js';
+
+function setup(answer: () => Promise<SendResult> = () => Promise.resolve({ ok: true })) {
+	const sent: string[] = [];
+	const sendAction = (_: string, action: Action) => {
+		sent.push('direction' in action ? action.direction : action.action);
+		return answer();
+	};
+	const api = { listDevices: () => Promise.resolve([]), sendAction };
+	return { sent, adjust: new HoldAdjust(new LightRemote(api, 'main')) };
+}
+
+beforeEach(() => void vi.useFakeTimers());
+afterEach(() => void vi.useRealTimers());
+
+it('renews each 400 ms until the release', async () => {
+	const { sent, adjust } = setup();
+
+	adjust.start('brighter', 'Brighter');
+	vi.advanceTimersByTime(800);
+	await adjust.stop();
+	vi.advanceTimersByTime(5000);
+
+	expect(sent).toEqual(['brighter', 'brighter', 'brighter', 'stop_adjust']);
+});
+
+it('sends nothing when no button is held', async () => {
+	const { sent, adjust } = setup();
+
+	await adjust.stop();
+
+	expect(sent).toEqual([]);
+});
+
+it('does not stop a new hold that starts before the old one ends', async () => {
+	const answers: ((result: SendResult) => void)[] = [];
+	const { sent, adjust } = setup(() => new Promise((resolve) => answers.push(resolve)));
+
+	adjust.start('brighter', 'Brighter');
+	const stopping = adjust.stop();
+	adjust.start('warmer', 'Warmer');
+	answers[0]({ ok: true });
+	await stopping;
+
+	expect(sent).toEqual(['brighter', 'warmer']);
+	expect(adjust.direction).toBe('warmer');
+});
+
+it('ignores the release of a button that is no longer active', async () => {
+	const { sent, adjust } = setup();
+
+	adjust.start('brighter', 'Brighter');
+	adjust.start('warmer', 'Warmer');
+	await adjust.stop('brighter');
+
+	expect(sent).toEqual(['brighter', 'warmer']);
+	expect(adjust.direction).toBe('warmer');
+});
