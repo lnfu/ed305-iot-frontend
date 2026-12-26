@@ -11,6 +11,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** List Devices */
         get: operations["list_devices"];
         put?: never;
         post?: never;
@@ -29,6 +30,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Send Action */
         post: operations["send_action"];
         delete?: never;
         options?: never;
@@ -43,6 +45,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Stream Events */
         get: operations["stream_events"];
         put?: never;
         post?: never;
@@ -56,24 +59,45 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        Action: components["schemas"]["TurnOn"] | components["schemas"]["TurnOff"] | components["schemas"]["NightLight"] | components["schemas"]["SetBrightness"] | components["schemas"]["StartAdjust"] | components["schemas"]["StopAdjust"] | components["schemas"]["SetColorPreset"] | components["schemas"]["RecallScene"] | components["schemas"]["SaveScene"] | components["schemas"]["SendKey"];
+        /** Device */
+        Device: {
+            /** Id */
+            id: string;
+            /**
+             * Type
+             * @constant
+             */
+            type: "light";
+            /** Online */
+            online: boolean;
+            last_action: components["schemas"]["LastAction"] | null;
+        };
+        /** Error */
+        Error: {
+            /**
+             * Detail
+             * @enum {string}
+             */
+            detail: "device_not_found" | "device_rejected" | "device_offline" | "device_timeout";
+        };
         /** @enum {string} */
         Group: "all" | "1" | "2" | "3";
-        TurnOn: {
-            group: components["schemas"]["Group"];
+        /** LastAction */
+        LastAction: {
+            action: components["schemas"]["Action"];
             /**
-             * @description discriminator enum property added by openapi-typescript
+             * Source
              * @enum {string}
              */
-            action: "turn_on";
-        };
-        TurnOff: {
-            group: components["schemas"]["Group"];
+            source: "web" | "remote";
             /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
+             * At
+             * Format: date-time
              */
-            action: "turn_off";
+            at: string;
         };
+        /** NightLight */
         NightLight: {
             group: components["schemas"]["Group"];
             /**
@@ -82,6 +106,54 @@ export interface components {
              */
             action: "night_light";
         };
+        /** RecallScene */
+        RecallScene: {
+            group: components["schemas"]["Group"];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            action: "recall_scene";
+            /**
+             * Scene
+             * @enum {integer}
+             */
+            scene: 1 | 2;
+        };
+        /** SaveScene */
+        SaveScene: {
+            group: components["schemas"]["Group"];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            action: "save_scene";
+            /**
+             * Scene
+             * @enum {integer}
+             */
+            scene: 1 | 2;
+        };
+        /** SendKey */
+        SendKey: {
+            group: components["schemas"]["Group"];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            action: "send_key";
+            /**
+             * Key
+             * @enum {string}
+             */
+            key: "RGB" | "AID" | "CENTER" | "COL" | "LIGHT";
+            /**
+             * Press
+             * @enum {string}
+             */
+            press: "short" | "long";
+        };
+        /** SetBrightness */
         SetBrightness: {
             group: components["schemas"]["Group"];
             /**
@@ -89,9 +161,27 @@ export interface components {
              * @enum {string}
              */
             action: "set_brightness";
-            /** @enum {string} */
+            /**
+             * Level
+             * @enum {string}
+             */
             level: "max" | "min";
         };
+        /** SetColorPreset */
+        SetColorPreset: {
+            group: components["schemas"]["Group"];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            action: "set_color_preset";
+            /**
+             * Preset
+             * @enum {integer}
+             */
+            preset: 0 | 1 | 2;
+        };
+        /** StartAdjust */
         StartAdjust: {
             group: components["schemas"]["Group"];
             /**
@@ -99,9 +189,13 @@ export interface components {
              * @enum {string}
              */
             action: "start_adjust";
-            /** @enum {string} */
+            /**
+             * Direction
+             * @enum {string}
+             */
             direction: "brighter" | "dimmer" | "warmer" | "cooler";
         };
+        /** StopAdjust */
         StopAdjust: {
             group: components["schemas"]["Group"];
             /**
@@ -110,66 +204,23 @@ export interface components {
              */
             action: "stop_adjust";
         };
-        SetColorPreset: {
+        /** TurnOff */
+        TurnOff: {
             group: components["schemas"]["Group"];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
-            action: "set_color_preset";
-            /** @enum {integer} */
-            preset: 0 | 1 | 2;
+            action: "turn_off";
         };
-        RecallScene: {
+        /** TurnOn */
+        TurnOn: {
             group: components["schemas"]["Group"];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
-            action: "recall_scene";
-            /** @enum {integer} */
-            scene: 1 | 2;
-        };
-        SaveScene: {
-            group: components["schemas"]["Group"];
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            action: "save_scene";
-            /** @enum {integer} */
-            scene: 1 | 2;
-        };
-        SendKey: {
-            group: components["schemas"]["Group"];
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            action: "send_key";
-            /** @enum {string} */
-            key: "RGB" | "AID" | "CENTER" | "COL" | "LIGHT";
-            /** @enum {string} */
-            press: "short" | "long";
-        };
-        Action: components["schemas"]["TurnOn"] | components["schemas"]["TurnOff"] | components["schemas"]["NightLight"] | components["schemas"]["SetBrightness"] | components["schemas"]["StartAdjust"] | components["schemas"]["StopAdjust"] | components["schemas"]["SetColorPreset"] | components["schemas"]["RecallScene"] | components["schemas"]["SaveScene"] | components["schemas"]["SendKey"];
-        LastAction: {
-            action: components["schemas"]["Action"];
-            /** @enum {string} */
-            source: "web" | "remote";
-            /** Format: date-time */
-            at: string;
-        };
-        Device: {
-            id: string;
-            /** @constant */
-            type: "light";
-            online: boolean;
-            last_action: components["schemas"]["LastAction"] | null;
-        };
-        Error: {
-            /** @enum {string} */
-            detail: "device_not_found" | "device_rejected" | "device_offline" | "device_timeout";
+            action: "turn_on";
         };
     };
     responses: never;
@@ -211,7 +262,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Action"];
+                "application/json": components["schemas"]["TurnOn"] | components["schemas"]["TurnOff"] | components["schemas"]["NightLight"] | components["schemas"]["SetBrightness"] | components["schemas"]["StartAdjust"] | components["schemas"]["StopAdjust"] | components["schemas"]["SetColorPreset"] | components["schemas"]["RecallScene"] | components["schemas"]["SaveScene"] | components["schemas"]["SendKey"];
             };
         };
         responses: {

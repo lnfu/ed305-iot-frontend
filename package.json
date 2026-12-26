@@ -19,7 +19,7 @@
 		"test:unit": "vitest",
 		"test": "pnpm run test:unit --run",
 		"i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --emit-ts-declarations",
-		"api": "openapi-typescript ../docs/contracts/openapi.json --output ./src/lib/api/schema.d.ts"
+		"api": "gh api 'repos/lnfu/ed305-iot-server/contents/openapi.json?ref=v0.2.0' --header 'Accept: application/vnd.github.raw' | openapi-typescript --output ./src/lib/api/schema.d.ts"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
