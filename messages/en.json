@@ -5,5 +5,16 @@
 	"turn_on": "On",
 	"turn_off": "Off",
 	"sent": "Sent: {label}",
-	"not_delivered": "Not delivered: {label}"
+	"not_delivered": "Not delivered: {label}",
+	"brightness": "Brightness",
+	"color_temperature": "Color temperature",
+	"dimmer": "Dimmer",
+	"brighter": "Brighter",
+	"warmer": "Warmer",
+	"cooler": "Cooler",
+	"hold_to_adjust": "Hold to adjust",
+	"getting_dimmer": "Getting dimmer",
+	"getting_brighter": "Getting brighter",
+	"getting_warmer": "Getting warmer",
+	"getting_cooler": "Getting cooler"
 }

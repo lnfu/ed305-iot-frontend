@@ -1,18 +1,69 @@
 <script lang="ts">
+	import { onDestroy, type Snippet } from 'svelte';
 	import { createDeviceApi } from '#lib/api/client.js';
+	import HoldKey from '#lib/components/HoldKey.svelte';
 	import Lamp from '#lib/components/Lamp.svelte';
 	import PressKey from '#lib/components/PressKey.svelte';
+	import { HoldAdjust, type Direction } from '#lib/hold-adjust.svelte.js';
 	import { LightRemote } from '#lib/light-remote.svelte.js';
 	import { m } from '#lib/paraglide/messages.js';
 
 	const remote = new LightRemote(createDeviceApi(), 'main');
+	const adjust = new HoldAdjust(remote);
+
+	const progress: Record<Direction, () => string> = {
+		dimmer: m.getting_dimmer,
+		brighter: m.getting_brighter,
+		warmer: m.getting_warmer,
+		cooler: m.getting_cooler
+	};
 
 	const hint = $derived.by(() => {
-		if (!remote.feedback) return '';
+		if (adjust.direction) return progress[adjust.direction]();
+		if (!remote.feedback) return m.hold_to_adjust();
 		const { label, status } = remote.feedback;
 		return status === 'sent' ? m.sent({ label }) : m.not_delivered({ label });
 	});
+
+	onDestroy(() => adjust.stop());
 </script>
+
+{#snippet holdKey(direction: Direction, label: string, side: 'left' | 'right', icon: Snippet)}
+	<HoldKey
+		{direction}
+		{label}
+		{side}
+		{icon}
+		onhold={() => adjust.start(direction, label)}
+		onrelease={() => adjust.stop(direction)}
+	/>
+{/snippet}
+
+{#snippet dimmerIcon()}
+	<circle cx="12" cy="12" r="3" />
+	<path
+		d="M12 5.500v.01M12 18.500v.01M5.500 12h.01M18.500 12h.01M7.400 7.400v.01M16.600 16.600v.01M7.400 16.600v.01M16.600 7.400v.01"
+	/>
+{/snippet}
+
+{#snippet brighterIcon()}
+	<circle cx="12" cy="12" r="4.5" />
+	<path
+		d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
+	/>
+{/snippet}
+
+{#snippet warmerIcon()}
+	<path
+		d="M12 3c1 3.5 5.5 5.5 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2 1-3.300 2-4.500.5 1.500 1.200 2 2 2.500C10.500 8.500 10.800 5.500 12 3z"
+	/>
+{/snippet}
+
+{#snippet coolerIcon()}
+	<path
+		d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500 12 7l2.500-2.500M9.500 19.500 12 17l2.500 2.500"
+	/>
+{/snippet}
 
 <svelte:head>
 	<title>{m.app_title()}</title>
@@ -41,6 +92,16 @@
 				{m.turn_off()}
 			</span>
 		</PressKey>
+		<div class="flex flex-col gap-3 pt-3.5">
+			<div role="group" aria-label={m.brightness()} class="grid grid-cols-2 gap-[3px]">
+				{@render holdKey('dimmer', m.dimmer(), 'left', dimmerIcon)}
+				{@render holdKey('brighter', m.brighter(), 'right', brighterIcon)}
+			</div>
+			<div role="group" aria-label={m.color_temperature()} class="grid grid-cols-2 gap-[3px]">
+				{@render holdKey('warmer', m.warmer(), 'left', warmerIcon)}
+				{@render holdKey('cooler', m.cooler(), 'right', coolerIcon)}
+			</div>
+		</div>
 		<p role="status" class="mt-2 min-h-5 text-center text-sm text-sub">{hint}</p>
 	</div>
 </main>

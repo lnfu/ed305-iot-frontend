@@ -1,7 +1,8 @@
 <script lang="ts">
 	import type { HTMLButtonAttributes } from 'svelte/elements';
+	import type { Direction } from '../hold-adjust.svelte.js';
 
-	type Props = HTMLButtonAttributes & { tone: 'on' | 'off' };
+	type Props = HTMLButtonAttributes & { tone: 'on' | 'off' | Direction };
 
 	let { tone, class: className, children, ...rest }: Props = $props();
 </script>
@@ -20,7 +21,7 @@
 	.key::before {
 		content: '';
 		position: absolute;
-		inset: 4px 0 0;
+		inset: var(--depth, 4px) 0 0;
 		border-radius: inherit;
 		background: var(--key-edge);
 		box-shadow:
@@ -33,7 +34,7 @@
 
 	.face {
 		position: absolute;
-		inset: 0 0 4px;
+		inset: 0 0 var(--depth, 4px);
 		overflow: hidden;
 		border-radius: inherit;
 		background: var(--key-face);
@@ -89,5 +90,47 @@
 		--key-shine:
 			inset 0 1px 1px light-dark(rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.12)),
 			inset 0 -5px 7px -5px light-dark(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.45));
+	}
+
+	[data-tone='dimmer'],
+	[data-tone='brighter'],
+	[data-tone='warmer'],
+	[data-tone='cooler'] {
+		--depth: 3px;
+		--key-ink: light-dark(#181b20, #13161c);
+		--key-face:
+			linear-gradient(
+				light-dark(rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.1)),
+				rgb(255 255 255 / 0) 50%,
+				light-dark(rgb(70 45 15 / 0.02), rgb(70 45 15 / 0.03))
+			),
+			linear-gradient(90deg, var(--from), var(--to));
+		--key-shine:
+			inset 0 1px 1px light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.4)),
+			inset 0 -4px 6px -4px light-dark(rgb(90 60 20 / 0.28), rgb(60 35 5 / 0.35));
+	}
+
+	[data-tone='dimmer'] {
+		--from: light-dark(#ffffff, #dbd6c6);
+		--to: light-dark(#fdf3d6, #dfcc9d);
+		--key-edge: linear-gradient(90deg, light-dark(#c0bdb7, #aaa495), light-dark(#dacda9, #ad9d77));
+	}
+
+	[data-tone='brighter'] {
+		--from: light-dark(#fdf3d6, #dfcc9d);
+		--to: light-dark(#feda81, #e2bb6a);
+		--key-edge: linear-gradient(90deg, light-dark(#ddcda1, #ad9d77), light-dark(#dcac4d, #af8842));
+	}
+
+	[data-tone='warmer'] {
+		--from: light-dark(#fad0a9, #e8b27b);
+		--to: light-dark(#ffffff, #dcd9d2);
+		--key-edge: linear-gradient(90deg, light-dark(#dca476, #b28055), light-dark(#dfd6cb, #aaa7a1));
+	}
+
+	[data-tone='cooler'] {
+		--from: light-dark(#ffffff, #dcd9d2);
+		--to: light-dark(#bddffd, #94c4eb);
+		--key-edge: linear-gradient(90deg, light-dark(#d0d9e1, #aaa7a1), light-dark(#8bb6df, #6891b5));
 	}
 </style>
