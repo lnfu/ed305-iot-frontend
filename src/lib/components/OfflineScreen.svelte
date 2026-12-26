@@ -1,30 +1,19 @@
 <script lang="ts">
 	import { m } from '#lib/paraglide/messages.js';
 	import Icon from './Icon.svelte';
-	import PressKey from './PressKey.svelte';
+	import Lamp from './Lamp.svelte';
+	import RoundKey from './RoundKey.svelte';
 
 	let { onreconnect }: { onreconnect: () => void } = $props();
 </script>
 
-<main role="alert" class="mx-auto flex min-h-dvh max-w-md flex-col px-6 pb-3">
-	<div aria-hidden="true" class="relative h-74 shrink-0">
-		<svg
-			width="200"
-			height="280"
-			viewBox="0 0 200 280"
-			class="absolute left-1/2 -translate-x-1/2 text-lamp-off"
-		>
-			<path d="M100 0v130" stroke="currentColor" stroke-width="5" />
-			<g transform="translate(-173.6 62) scale(1.6)">
-				<circle cx="171" cy="92" r="15" class="fill-bulb-off" />
-				<path
-					d="M163 42h16a5 5 0 0 1 5 5v5c22 5 36 20 39 36a4 4 0 0 1-4 5H123a4 4 0 0 1-4-5c3-16 17-31 39-36v-5a5 5 0 0 1 5-5z"
-					fill="currentColor"
-				/>
-			</g>
-		</svg>
+<main role="alert" class="mx-auto flex min-h-dvh max-w-md flex-col px-6 py-3">
+	<div aria-hidden="true" class="relative mt-25 mb-7 size-39 shrink-0 self-center">
+		<div class="absolute inset-0 overflow-hidden rounded-full bg-off">
+			<Lamp viewBox="18 0 120 120" />
+		</div>
 		<span
-			class="absolute top-45 left-1/2 ml-9 flex size-15 items-center justify-center rounded-full border-4 border-canvas bg-bad text-bad-ink"
+			class="absolute -right-1 -bottom-1 flex size-15 items-center justify-center rounded-full border-4 border-canvas bg-bad text-bad-ink"
 		>
 			<Icon size={28} stroke-width="2">
 				<path
@@ -50,12 +39,8 @@
 		</li>
 	</ul>
 	<div class="mt-auto pt-6 pb-3.5">
-		<PressKey
-			tone="on"
-			class="h-15.5 w-full rounded-[20px] text-lg font-bold"
-			onclick={onreconnect}
-		>
-			<span class="absolute inset-0 flex items-center justify-center">{m.reconnect()}</span>
-		</PressKey>
+		<RoundKey tone="on" class="h-14 w-full text-lg/[1.4] font-medium" onclick={onreconnect}>
+			{m.reconnect()}
+		</RoundKey>
 	</div>
 </main>

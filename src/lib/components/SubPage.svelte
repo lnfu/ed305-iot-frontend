@@ -9,9 +9,10 @@
 		title: string;
 		backHref: string;
 		children: Snippet;
+		footer?: Snippet;
 	}
 
-	let { title, backHref, children }: Props = $props();
+	let { title, backHref, children, footer }: Props = $props();
 
 	const { remote, feed } = getLight();
 	const sent = $derived(remote.feedback?.status === 'sent' ? remote.feedback.action : undefined);
@@ -30,10 +31,9 @@
 		</a>
 		<h1 class="text-2xl/[1.3] font-bold">{title}</h1>
 	</header>
-	<p role="status" class="flex min-h-12 items-center text-[15px] text-sub">
-		{sent ? m.status_sent() : m.status_last()}<span class="font-medium text-ink">
-			{shown ? actionLabel(shown) : m.status_none()}
-		</span>
-	</p>
 	{@render children()}
+	<p role="status" class="mt-auto text-center text-sm/[1.4] text-sub">
+		{sent ? m.status_sent() : m.status_last()}{shown ? actionLabel(shown) : m.status_none()}
+	</p>
+	{@render footer?.()}
 </main>
