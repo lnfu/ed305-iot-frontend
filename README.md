@@ -6,7 +6,7 @@
 
 Web app for the ED305 IoT system.
 
-![Main screen in light and dark mode, and the More screen](.github/screenshot.webp)
+<img src=".github/screenshot.webp" width="600" alt="Main screen in light and dark mode, and the More screen">
 
 ## Requirements
 
