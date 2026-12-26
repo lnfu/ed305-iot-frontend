@@ -2,9 +2,15 @@ import type { Action, DeviceApi } from './api/client.js';
 
 const SENT_VISIBLE_MS = 1500;
 
-export type Feedback = { action: Action; label: string; status: 'sent' | 'failed' };
+export type Group = Action['group'];
+
+type WithoutGroup<A> = A extends Action ? Omit<A, 'group'> : never;
+export type Command = WithoutGroup<Action>;
+
+export type Feedback = { action: Action; status: 'sent' | 'failed' };
 
 export class LightRemote {
+	group = $state<Group>('all');
 	feedback = $state.raw<Feedback>();
 
 	#api: DeviceApi;
@@ -17,24 +23,28 @@ export class LightRemote {
 		this.#deviceId = deviceId;
 	}
 
-	async send(action: Action, label: string): Promise<boolean> {
-		const request = ++this.#latestRequest;
-		const { ok } = await this.#api.sendAction(this.#deviceId, action);
-		if (request === this.#latestRequest)
-			this.#show({ action, label, status: ok ? 'sent' : 'failed' });
-		return ok;
+	send(command: Command): Promise<void> {
+		return this.#deliver({ ...command, group: this.group });
 	}
 
 	async retry() {
 		if (!this.feedback) return;
-		const { action, label } = this.feedback;
+		const { action } = this.feedback;
 		this.dismiss();
-		await this.send(action, label);
+		await this.#deliver(action);
 	}
 
 	dismiss() {
 		clearTimeout(this.#hideTimer);
 		this.feedback = undefined;
+	}
+
+	async #deliver(action: Action) {
+		const request = ++this.#latestRequest;
+		const { ok } = await this.#api.sendAction(this.#deviceId, action);
+		if (request !== this.#latestRequest) return;
+		if (ok && action.action === 'stop_adjust') return;
+		this.#show({ action, status: ok ? 'sent' : 'failed' });
 	}
 
 	#show(feedback: Feedback) {

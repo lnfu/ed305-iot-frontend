@@ -24,5 +24,14 @@
 	"offline_check": "The light cannot be controlled now. Check:",
 	"offline_check_power": "Is the device plugged in?",
 	"offline_check_wifi": "Is the Wi-Fi working?",
-	"reconnect": "Reconnect"
+	"reconnect": "Reconnect",
+	"night_light": "Night light",
+	"brightest": "Brightest",
+	"darkest": "Darkest",
+	"stop_adjust": "Stop adjusting",
+	"color_preset": "Color {number}",
+	"scene": "Scene {number}",
+	"save_scene": "Save scene {number}",
+	"key_short": "{key} short press",
+	"key_long": "{key} long press"
 }

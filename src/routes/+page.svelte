@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onDestroy, type Snippet } from 'svelte';
-	import FailureDialog from '#lib/components/FailureDialog.svelte';
+	import { actionLabel } from '#lib/action-label.js';
 	import HoldKey from '#lib/components/HoldKey.svelte';
 	import Lamp from '#lib/components/Lamp.svelte';
 	import PressKey from '#lib/components/PressKey.svelte';
@@ -21,14 +21,9 @@
 	const hint = $derived.by(() => {
 		if (adjust.direction) return progress[adjust.direction]();
 		if (!remote.feedback) return m.hold_to_adjust();
-		const { label, status } = remote.feedback;
+		const { action, status } = remote.feedback;
+		const label = actionLabel(action);
 		return status === 'sent' ? m.sent({ label }) : m.not_delivered({ label });
-	});
-
-	const failedTap = $derived.by(() => {
-		if (remote.feedback?.status !== 'failed') return;
-		const { action } = remote.feedback.action;
-		return action === 'start_adjust' || action === 'stop_adjust' ? undefined : remote.feedback;
 	});
 
 	onDestroy(() => adjust.stop());
@@ -40,7 +35,7 @@
 		{label}
 		{side}
 		{icon}
-		onhold={() => adjust.start(direction, label)}
+		onhold={() => adjust.start(direction)}
 		onrelease={() => adjust.stop(direction)}
 	/>
 {/snippet}
@@ -81,7 +76,7 @@
 		<PressKey
 			tone="on"
 			class="h-60 min-h-39 rounded-[26px]"
-			onclick={() => remote.send({ group: 'all', action: 'turn_on' }, m.turn_on())}
+			onclick={() => remote.send({ action: 'turn_on' })}
 		>
 			<Lamp lit />
 			<span class="absolute inset-x-0 bottom-6.5 text-[28px]/[1.3] font-semibold tracking-[.06em]">
@@ -91,7 +86,7 @@
 		<PressKey
 			tone="off"
 			class="h-37 min-h-31 rounded-[26px]"
-			onclick={() => remote.send({ group: 'all', action: 'turn_off' }, m.turn_off())}
+			onclick={() => remote.send({ action: 'turn_off' })}
 		>
 			<Lamp />
 			<span class="absolute inset-x-0 bottom-4 text-[22px]/[1.3] font-semibold tracking-[.06em]">
@@ -111,11 +106,3 @@
 		<p role="status" class="mt-2 min-h-5 text-center text-sm text-sub">{hint}</p>
 	</div>
 </main>
-
-{#if failedTap}
-	<FailureDialog
-		label={failedTap.label}
-		onretry={() => remote.retry()}
-		ondismiss={() => remote.dismiss()}
-	/>
-{/if}

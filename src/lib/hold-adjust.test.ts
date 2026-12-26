@@ -10,7 +10,8 @@ function setup(answer: () => Promise<SendResult> = () => Promise.resolve({ ok: t
 		return answer();
 	};
 	const api = { listDevices: () => Promise.resolve([]), sendAction };
-	return { sent, adjust: new HoldAdjust(new LightRemote(api, 'main')) };
+	const remote = new LightRemote(api, 'main');
+	return { sent, remote, adjust: new HoldAdjust(remote) };
 }
 
 beforeEach(() => void vi.useFakeTimers());
@@ -19,7 +20,7 @@ afterEach(() => void vi.useRealTimers());
 it('renews each 400 ms until the release', async () => {
 	const { sent, adjust } = setup();
 
-	adjust.start('brighter', 'Brighter');
+	adjust.start('brighter');
 	vi.advanceTimersByTime(800);
 	await adjust.stop();
 	vi.advanceTimersByTime(5000);
@@ -39,9 +40,9 @@ it('does not stop a new hold that starts before the old one ends', async () => {
 	const answers: ((result: SendResult) => void)[] = [];
 	const { sent, adjust } = setup(() => new Promise((resolve) => answers.push(resolve)));
 
-	adjust.start('brighter', 'Brighter');
+	adjust.start('brighter');
 	const stopping = adjust.stop();
-	adjust.start('warmer', 'Warmer');
+	adjust.start('warmer');
 	answers[0]({ ok: true });
 	await stopping;
 
@@ -52,10 +53,19 @@ it('does not stop a new hold that starts before the old one ends', async () => {
 it('ignores the release of a button that is no longer active', async () => {
 	const { sent, adjust } = setup();
 
-	adjust.start('brighter', 'Brighter');
-	adjust.start('warmer', 'Warmer');
+	adjust.start('brighter');
+	adjust.start('warmer');
 	await adjust.stop('brighter');
 
 	expect(sent).toEqual(['brighter', 'warmer']);
 	expect(adjust.direction).toBe('warmer');
+});
+
+it('keeps showing the adjustment after the release', async () => {
+	const { remote, adjust } = setup();
+
+	adjust.start('brighter');
+	await adjust.stop();
+
+	expect(remote.feedback).toMatchObject({ status: 'sent', action: { direction: 'brighter' } });
 });
