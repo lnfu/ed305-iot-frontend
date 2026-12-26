@@ -7,6 +7,7 @@
 	--color-sheet: light-dark(#ffffff, #24262a);
 	--color-bad: light-dark(#b02b27, #f5a69f);
 	--color-bad-ink: light-dark(#ffffff, #331513);
+	--color-soft: light-dark(#e3e5e9, #282a2e);
 	--color-ink: light-dark(#181b20, #eaebee);
 	--color-sub: light-dark(#5a5e66, #a5a8ae);
 	--color-lamp-on: light-dark(#1c1f25, #181b20);
