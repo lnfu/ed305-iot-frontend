@@ -1,1 +1,28 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/noto-sans-tc';
+
+@theme inline {
+	--font-sans: 'Noto Sans TC Variable', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+	--color-canvas: light-dark(#f2f3f5, #111213);
+	--color-ink: light-dark(#181b20, #eaebee);
+	--color-sub: light-dark(#5a5e66, #a5a8ae);
+	--color-lamp-on: light-dark(#1c1f25, #181b20);
+	--color-lamp-off: light-dark(#60636a, #66696f);
+	--color-bulb-on: light-dark(#fffae4, #f7efd1);
+	--color-bulb-off: light-dark(#44484e, #4a4d53);
+	--color-beam: light-dark(#fff4c6, #f5e4b0);
+}
+
+@layer base {
+	:root {
+		color-scheme: light dark;
+	}
+
+	body {
+		@apply bg-canvas text-ink;
+	}
+
+	button {
+		@apply cursor-pointer touch-manipulation outline-offset-[-3px] select-none focus-visible:outline-3 focus-visible:outline-[#1f6feb];
+	}
+}

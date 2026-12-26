@@ -23,6 +23,7 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
+		"@fontsource-variable/noto-sans-tc": "^6.0.0",
 		"@inlang/paraglide-js": "^3.2.2",
 		"@sveltejs/adapter-static": "^4.0.1",
 		"@sveltejs/kit": "^3.2.0",
