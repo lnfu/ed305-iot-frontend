@@ -12,6 +12,8 @@
 		icon: Snippet;
 	}
 
+	const ICON_SIZE: Record<Direction, number> = { dimmer: 20, brighter: 26, warmer: 24, cooler: 24 };
+
 	let { direction, label, side, onhold, onrelease, icon }: Props = $props();
 
 	function onkeydown(event: KeyboardEvent) {
@@ -44,7 +46,8 @@
 	>
 		<svg
 			aria-hidden="true"
-			class="w-6.5"
+			width="26"
+			height={ICON_SIZE[direction]}
 			viewBox="0 0 24 24"
 			fill="none"
 			stroke="currentColor"
