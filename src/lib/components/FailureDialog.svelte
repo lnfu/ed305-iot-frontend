@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { m } from '#lib/paraglide/messages.js';
-	import PressKey from './PressKey.svelte';
+	import RoundKey from './RoundKey.svelte';
 
 	interface Props {
 		label: string;
@@ -14,6 +14,7 @@
 </script>
 
 <dialog
+	role="alertdialog"
 	{@attach (dialog: HTMLDialogElement) => dialog.showModal()}
 	aria-labelledby="failure-title"
 	aria-describedby="failure-text"
@@ -40,14 +41,9 @@
 			{m.not_delivered({ label })}
 		</h2>
 		<p id="failure-text" class="mt-1 mb-5 text-sub">{m.no_reply()}</p>
-		<PressKey
-			tone="on"
-			type="submit"
-			value={RETRY}
-			class="h-15.5 w-full rounded-[20px] text-lg font-bold"
-		>
-			<span class="absolute inset-0 flex items-center justify-center">{m.try_again()}</span>
-		</PressKey>
+		<RoundKey tone="on" type="submit" value={RETRY} class="h-14 w-full text-lg/[1.4] font-medium">
+			{m.try_again()}
+		</RoundKey>
 		<button class="mt-2.5 h-13 w-full font-medium">{m.close()}</button>
 	</form>
 </dialog>
