@@ -49,8 +49,5 @@
 	"save_current_light": "存目前燈光",
 	"unknown_keys": "用途不明的按鍵",
 	"short_press": "短按",
-	"long_press": "長按",
-	"save": "儲存",
-	"cancel": "取消",
-	"overwrite_scene": "覆蓋 {number}"
+	"long_press": "長按"
 }
