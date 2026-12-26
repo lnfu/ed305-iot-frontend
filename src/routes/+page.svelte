@@ -5,7 +5,7 @@
 	import HoldKey from '#lib/components/HoldKey.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import Lamp from '#lib/components/Lamp.svelte';
-	import PressKey from '#lib/components/PressKey.svelte';
+	import RoundKey from '#lib/components/RoundKey.svelte';
 	import { groupLabel } from '#lib/group.js';
 	import { HoldAdjust, type Direction } from '#lib/hold-adjust.svelte.js';
 	import { getLight } from '#lib/light-context.js';
@@ -33,15 +33,26 @@
 	onDestroy(() => adjust.stop());
 </script>
 
-{#snippet holdKey(direction: Direction, label: string, side: 'left' | 'right', icon: Snippet)}
+{#snippet powerKey(tone: 'on' | 'off', label: string, action: 'turn_on' | 'turn_off')}
+	<RoundKey
+		{tone}
+		class="relative aspect-square w-full overflow-hidden text-[22px]/[1.3] font-semibold"
+		onclick={() => remote.send({ action })}
+	>
+		<Lamp lit={tone === 'on'} />
+		<span class="absolute inset-x-0 top-[61.5%]">{label}</span>
+	</RoundKey>
+{/snippet}
+
+{#snippet holdKey(direction: Direction, label: string, icon: Snippet)}
 	<HoldKey
-		{direction}
-		{label}
-		{side}
-		{icon}
+		class="flex size-24 flex-col items-center justify-center gap-[5px] text-[17px]/[1.25] font-medium"
 		onhold={() => adjust.start(direction)}
 		onrelease={() => adjust.stop(direction)}
-	/>
+	>
+		<Icon size={26} stroke-width="1.75">{@render icon()}</Icon>
+		{label}
+	</HoldKey>
 {/snippet}
 
 {#snippet dimmerIcon()}
@@ -74,49 +85,42 @@
 	<title>{m.app_title()}</title>
 </svelte:head>
 
-<main class="mx-auto flex h-dvh min-h-156 max-w-md flex-col gap-1 px-6 py-3">
+<main class="mx-auto flex min-h-dvh max-w-md flex-col gap-1 px-6 py-3">
 	<h1 class="sr-only">{m.light_control()}</h1>
-	<p class="flex min-h-8 items-center justify-center font-medium">
+	<p class="flex min-h-12 items-center justify-center font-medium">
 		{remote.group === 'all' ? '' : groupLabel(remote.group)}
 	</p>
-	<div class="flex min-h-0 flex-1 flex-col justify-center-safe gap-4 px-7.5">
-		<PressKey
-			tone="on"
-			class="h-60 min-h-39 rounded-[26px]"
-			onclick={() => remote.send({ action: 'turn_on' })}
-		>
-			<Lamp lit />
-			<span class="absolute inset-x-0 bottom-6.5 text-[28px]/[1.3] font-semibold tracking-[.06em]">
-				{m.turn_on()}
-			</span>
-		</PressKey>
-		<PressKey
-			tone="off"
-			class="h-37 min-h-31 rounded-[26px]"
-			onclick={() => remote.send({ action: 'turn_off' })}
-		>
-			<Lamp />
-			<span class="absolute inset-x-0 bottom-4 text-[22px]/[1.3] font-semibold tracking-[.06em]">
-				{m.turn_off()}
-			</span>
-		</PressKey>
-		<div class="flex flex-col gap-3 pt-3.5">
-			<div role="group" aria-label={m.brightness()} class="grid grid-cols-2 gap-[3px]">
-				{@render holdKey('dimmer', m.dimmer(), 'left', dimmerIcon)}
-				{@render holdKey('brighter', m.brighter(), 'right', brighterIcon)}
-			</div>
-			<div role="group" aria-label={m.color_temperature()} class="grid grid-cols-2 gap-[3px]">
-				{@render holdKey('warmer', m.warmer(), 'left', warmerIcon)}
-				{@render holdKey('cooler', m.cooler(), 'right', coolerIcon)}
-			</div>
+	<div class="flex flex-1 flex-col items-center justify-center gap-6">
+		<div role="group" aria-label={m.power()} class="pair mb-4">
+			{@render powerKey('on', m.turn_on(), 'turn_on')}
+			{@render powerKey('off', m.turn_off(), 'turn_off')}
 		</div>
-		<p role="status" class="mt-2 min-h-5 text-center text-sm text-sub">{hint}</p>
+		<div role="group" aria-label={m.brightness()} class="pair">
+			{@render holdKey('dimmer', m.dimmer(), dimmerIcon)}
+			{@render holdKey('brighter', m.brighter(), brighterIcon)}
+		</div>
+		<div role="group" aria-label={m.color_temperature()} class="pair">
+			{@render holdKey('warmer', m.warmer(), warmerIcon)}
+			{@render holdKey('cooler', m.cooler(), coolerIcon)}
+		</div>
+		<p role="status" class="mt-1 text-sm/[1.4] text-sub">{hint}</p>
 	</div>
 	<a
 		href={resolve(localizeHref('/more') as '/more')}
 		class="flex h-13 shrink-0 items-center justify-center gap-1 font-medium"
 	>
 		{m.more()}
-		<Icon size={18}><path d="m9 5 7 7-7 7" /></Icon>
+		<Icon size={18} stroke-width="2"><path d="m9 5 7 7-7 7" /></Icon>
 	</a>
 </main>
+
+<style>
+	.pair {
+		display: grid;
+		width: 100%;
+		grid-template-columns: repeat(2, minmax(0, 156px));
+		justify-content: center;
+		justify-items: center;
+		gap: 18px;
+	}
+</style>
