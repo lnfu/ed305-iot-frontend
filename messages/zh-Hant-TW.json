@@ -16,5 +16,8 @@
 	"getting_dimmer": "正在變暗",
 	"getting_brighter": "正在變亮",
 	"getting_warmer": "正在變暖",
-	"getting_cooler": "正在變冷"
+	"getting_cooler": "正在變冷",
+	"no_reply": "沒有收到裝置的回應",
+	"try_again": "再試一次",
+	"close": "關閉"
 }

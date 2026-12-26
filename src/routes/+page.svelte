@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onDestroy, type Snippet } from 'svelte';
 	import { createDeviceApi } from '#lib/api/client.js';
+	import FailureDialog from '#lib/components/FailureDialog.svelte';
 	import HoldKey from '#lib/components/HoldKey.svelte';
 	import Lamp from '#lib/components/Lamp.svelte';
 	import PressKey from '#lib/components/PressKey.svelte';
@@ -23,6 +24,12 @@
 		if (!remote.feedback) return m.hold_to_adjust();
 		const { label, status } = remote.feedback;
 		return status === 'sent' ? m.sent({ label }) : m.not_delivered({ label });
+	});
+
+	const failedTap = $derived.by(() => {
+		if (remote.feedback?.status !== 'failed') return;
+		const { action } = remote.feedback.action;
+		return action === 'start_adjust' || action === 'stop_adjust' ? undefined : remote.feedback;
 	});
 
 	onDestroy(() => adjust.stop());
@@ -105,3 +112,11 @@
 		<p role="status" class="mt-2 min-h-5 text-center text-sm text-sub">{hint}</p>
 	</div>
 </main>
+
+{#if failedTap}
+	<FailureDialog
+		label={failedTap.label}
+		onretry={() => remote.retry()}
+		ondismiss={() => remote.dismiss()}
+	/>
+{/if}
