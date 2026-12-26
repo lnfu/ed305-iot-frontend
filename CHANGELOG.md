@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/lnfu/ed305-iot-frontend/compare/v1.0.0...v1.0.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* publish the image for arm64 ([#16](https://github.com/lnfu/ed305-iot-frontend/issues/16)) ([4259259](https://github.com/lnfu/ed305-iot-frontend/commit/425925956ce49bce88d40e12637d1e513a46d18a))
+
 ## 1.0.0 (2026-12-26)
 
 
