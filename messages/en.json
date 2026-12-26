@@ -33,5 +33,17 @@
 	"scene": "Scene {number}",
 	"save_scene": "Save scene {number}",
 	"key_short": "{key} short press",
-	"key_long": "{key} long press"
+	"key_long": "{key} long press",
+	"more": "More",
+	"back": "Back",
+	"status_sent": "Sent:\u00a0",
+	"status_last": "Last action:\u00a0",
+	"status_none": "None",
+	"group_heading": "Lights to control",
+	"all_groups": "All",
+	"group": "Group {number}",
+	"scenes": "Scenes",
+	"save": "Save",
+	"cancel": "Cancel",
+	"overwrite_scene": "Replace {number}"
 }

@@ -33,5 +33,17 @@
 	"scene": "場景 {number}",
 	"save_scene": "儲存場景 {number}",
 	"key_short": "{key} 短按",
-	"key_long": "{key} 長按"
+	"key_long": "{key} 長按",
+	"more": "更多",
+	"back": "返回",
+	"status_sent": "已送出：",
+	"status_last": "最後指令：",
+	"status_none": "無",
+	"group_heading": "要控制的燈",
+	"all_groups": "全部",
+	"group": "群組 {number}",
+	"scenes": "場景",
+	"save": "儲存",
+	"cancel": "取消",
+	"overwrite_scene": "覆蓋 {number}"
 }
