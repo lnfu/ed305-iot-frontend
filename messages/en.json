@@ -19,5 +19,10 @@
 	"getting_cooler": "Getting cooler",
 	"no_reply": "The device did not reply",
 	"try_again": "Try again",
-	"close": "Close"
+	"close": "Close",
+	"device_offline": "Device offline",
+	"offline_check": "The light cannot be controlled now. Check:",
+	"offline_check_power": "Is the device plugged in?",
+	"offline_check_wifi": "Is the Wi-Fi working?",
+	"reconnect": "Reconnect"
 }
