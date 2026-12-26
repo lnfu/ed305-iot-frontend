@@ -1,4 +1,4 @@
-FROM node:26-slim AS build
+FROM --platform=$BUILDPLATFORM node:26-slim AS build
 RUN npm install --global pnpm@10.32.1
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
