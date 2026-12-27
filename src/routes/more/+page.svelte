@@ -28,7 +28,7 @@
 
 {#snippet command(label: string | number, command: Command, name?: string)}
 	<RoundKey
-		class="size-21 px-1.5 font-medium"
+		class="size-21 px-1.5 text-[15px]"
 		aria-label={name}
 		onclick={() => remote.send(command)}
 	>
@@ -76,7 +76,7 @@
 				type="button"
 				aria-pressed={remote.group === group}
 				onclick={() => (remote.group = group)}
-				class="relative h-12 font-medium text-sub after:absolute after:inset-x-0 after:-bottom-px after:h-[3px] aria-pressed:text-ink aria-pressed:after:bg-ink"
+				class="relative h-12 text-[15px] text-sub after:absolute after:inset-x-0 after:-bottom-px after:h-[3px] aria-pressed:text-ink aria-pressed:after:bg-ink"
 			>
 				{groupLabel(group)}
 			</button>

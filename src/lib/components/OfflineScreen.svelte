@@ -39,7 +39,7 @@
 		</li>
 	</ul>
 	<div class="mt-auto pt-6 pb-3.5">
-		<RoundKey tone="on" class="h-14 w-full text-lg/[1.4] font-medium" onclick={onreconnect}>
+		<RoundKey tone="on" class="h-14 w-full" onclick={onreconnect}>
 			{m.reconnect()}
 		</RoundKey>
 	</div>

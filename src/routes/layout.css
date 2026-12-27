@@ -11,13 +11,14 @@
 	--color-sub: light-dark(#545860, #a8abb1);
 	--color-line: light-dark(#c8cace, #36383c);
 	--color-key: light-dark(#ffffff, #2e3034);
+	--color-key-ink: light-dark(#4a4d54, #bbbec2);
 	--color-key-pressed: light-dark(#d1d3d7, #4b4d52);
 	--color-on: light-dark(#fdcb4d, #eec154);
 	--color-on-pressed: light-dark(#f4af2d, #dea132);
-	--color-on-ink: light-dark(#181b20, #13161c);
+	--color-on-ink: light-dark(#493e2e, #3f3324);
 	--color-off: light-dark(#2b2e34, #2e3034);
 	--color-off-pressed: light-dark(#4c5058, #4b4d52);
-	--color-off-ink: light-dark(#ffffff, #edeef1);
+	--color-off-ink: light-dark(#ccced2, #bbbec2);
 	--color-lamp-on: light-dark(#1c1f25, #181b20);
 	--color-lamp-off: light-dark(#7d8086, #84868b);
 	--color-bulb-on: light-dark(#ffffff, #fcf9ea);

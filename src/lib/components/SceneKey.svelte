@@ -34,7 +34,7 @@
 		</svg>
 	{/if}
 	<HoldKey
-		class="size-full font-medium"
+		class="size-full text-[15px]"
 		aria-label={m.scene({ number: scene })}
 		aria-describedby={describedby}
 		onhold={() => press.start(scene)}
