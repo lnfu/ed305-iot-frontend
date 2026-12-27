@@ -2,7 +2,7 @@
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 
 	const TONES = {
-		plain: 'bg-key text-ink active:bg-key-pressed',
+		plain: 'bg-key text-key-ink active:bg-key-pressed',
 		on: 'bg-on text-on-ink active:bg-on-pressed',
 		off: 'bg-off text-off-ink active:bg-off-pressed'
 	};

@@ -20,7 +20,7 @@
 				<span class="font-medium">{key}</span>
 				{#each PRESSES as { press, label } (press)}
 					<RoundKey
-						class="h-11 font-medium"
+						class="h-11 text-[15px]"
 						onclick={() => remote.send({ action: 'send_key', key, press })}
 					>
 						{label()}

@@ -31,9 +31,9 @@
 			{m.not_delivered({ label })}
 		</h2>
 		<p id="failure-text" class="mt-1 mb-5 text-sub">{m.no_reply()}</p>
-		<RoundKey tone="on" type="submit" value={RETRY} class="h-14 w-full text-lg/[1.4] font-medium">
+		<RoundKey tone="on" type="submit" value={RETRY} class="h-14 w-full">
 			{m.try_again()}
 		</RoundKey>
-		<button class="mt-2.5 h-13 w-full font-medium">{m.close()}</button>
+		<button class="mt-2.5 h-13 w-full text-[15px] text-key-ink">{m.close()}</button>
 	</form>
 </dialog>

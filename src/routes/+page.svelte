@@ -35,17 +35,17 @@
 {#snippet powerKey(tone: 'on' | 'off', label: string, action: 'turn_on' | 'turn_off')}
 	<RoundKey
 		{tone}
-		class="relative aspect-square w-full overflow-hidden text-[22px]/[1.3] font-semibold"
+		class="relative aspect-square w-full overflow-hidden text-lg/[1.3]"
 		onclick={() => remote.send({ action })}
 	>
 		<Lamp lit={tone === 'on'} />
-		<span class="absolute inset-x-0 top-[61.5%]">{label}</span>
+		<span class="absolute inset-x-0 top-[61.43%]">{label}</span>
 	</RoundKey>
 {/snippet}
 
 {#snippet holdKey(direction: Direction, label: string, icon: Snippet)}
 	<HoldKey
-		class="flex size-24 flex-col items-center justify-center gap-[5px] text-[17px]/[1.25] font-medium"
+		class="flex size-24 flex-col items-center justify-center gap-[5px] text-[15px]/[1.25]"
 		onhold={() => adjust.start(direction)}
 		onrelease={() => adjust.stop(direction)}
 	>
@@ -90,7 +90,7 @@
 		{remote.group === 'all' ? '' : groupLabel(remote.group)}
 	</p>
 	<div class="flex flex-1 flex-col items-center justify-center gap-6">
-		<div role="group" aria-label={m.power()} class="pair mb-4">
+		<div role="group" aria-label={m.power()} class="pair mb-8">
 			{@render powerKey('on', m.turn_on(), 'turn_on')}
 			{@render powerKey('off', m.turn_off(), 'turn_off')}
 		</div>
@@ -111,9 +111,9 @@
 	.pair {
 		display: grid;
 		width: 100%;
-		grid-template-columns: repeat(2, minmax(0, 156px));
+		grid-template-columns: repeat(2, minmax(0, 140px));
 		justify-content: center;
 		justify-items: center;
-		gap: 18px;
+		gap: 24px;
 	}
 </style>
