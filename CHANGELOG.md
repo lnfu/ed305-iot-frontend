@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/lnfu/ed305-iot-frontend/compare/v1.1.0...v1.2.0) (2026-12-27)
+
+
+### Features
+
+* use softer key labels and smaller power keys ([#31](https://github.com/lnfu/ed305-iot-frontend/issues/31)) ([6b3abfa](https://github.com/lnfu/ed305-iot-frontend/commit/6b3abfac5ef57fdf25a6ab5f59befc0e67401d4a))
+
 ## [1.1.0](https://github.com/lnfu/ed305-iot-frontend/compare/v1.0.1...v1.1.0) (2026-12-26)
 
 
